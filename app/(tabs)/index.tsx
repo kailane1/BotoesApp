@@ -1,98 +1,128 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import {
+  StyleSheet,
+  View,
+  Text,
+  TouchableHighlight,
+  TouchableOpacity,
+  TouchableNativeFeedback,
+  Alert,
+  Image,
+  Platform,
+} from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function TabOneScreen() {
+  // Funções de alerta
+  const apertarHighlight = () => Alert.alert("Highlight", "Você apertou o botão Highlight!");
+  const apertarOpacity = () => Alert.alert("Opacity", "Você apertou o botão Opacity!");
+  const apertarNative = () => Alert.alert("Native", "Você apertou o botão NativeFeedback!");
 
-export default function HomeScreen() {
+  const segurarHighlight = () => Alert.alert("Highlight", "Segurou o botão Highlight!");
+  const segurarOpacity = () => Alert.alert("Opacity", "Segurou o botão Opacity!");
+  const segurarNative = () => Alert.alert("Native", "Segurou o botão NativeFeedback!");
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
+      {/* Botão 1 - Highlight */}
+      <TouchableHighlight
+        style={styles.botao1}
+        underlayColor="#0056b3"
+        onPress={apertarHighlight}
+        onLongPress={segurarHighlight}
+      >
+        <Text style={styles.textoBotao}>Highlight</Text>
+      </TouchableHighlight>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Botão 2 - Opacity */}
+      <TouchableOpacity
+        style={styles.botao2}
+        activeOpacity={0.7}
+        onPress={apertarOpacity}
+        onLongPress={segurarOpacity}
+      >
+        <View style={styles.botaoConteudo}>
+          <Image
+            source={{ uri: "https://cdn-icons-png.flaticon.com/512/1828/1828859.png" }}
+            style={styles.icone}
+          />
+          <Text style={styles.textoBotao2}>Curtir</Text>
+        </View>
+      </TouchableOpacity>
+
+      {/* Botão 3 - NativeFeedback */}
+      {Platform.OS === "android" ? (
+        <TouchableNativeFeedback
+          onPress={apertarNative}
+          onLongPress={segurarNative}
+          background={TouchableNativeFeedback.Ripple("#ccc", false)}
+        >
+          <View style={styles.botao3}>
+            <Text style={styles.textoBotao}>NativeFeedback</Text>
+          </View>
+        </TouchableNativeFeedback>
+      ) : (
+        <TouchableOpacity
+          style={styles.botao3}
+          onPress={apertarNative}
+          onLongPress={segurarNative}
+          activeOpacity={0.6}
+        >
+          <Text style={styles.textoBotao}>NativeFeedback (iOS)</Text>
+        </TouchableOpacity>
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#f0f0f5",
+    gap: 15,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  botao1: {
+    backgroundColor: "#007bff",
+    padding: 10,
+    borderRadius: 6,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  botao2: {
+    backgroundColor: "#ff7b00",
+    padding: 12,
+    borderRadius: 20,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  botao3: {
+    backgroundColor: "#28a745",
+    padding: 10,
+    borderRadius: 6,
+    alignItems: "center",
+  },
+
+  botaoConteudo: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  icone: {
+    width: 20,
+    height: 20,
+    marginRight: 8,
+  },
+
+  textoBotao: {
+    color: "#fff",
+    fontSize: 15,
+    fontWeight: "bold",
+  },
+
+  textoBotao2: {
+    color: "#fff",
+    fontSize: 16,
   },
 });
